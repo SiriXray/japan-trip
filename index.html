@@ -1,0 +1,647 @@
+<title>关西九州濑户内</title>
+<style>
+:root {
+  --bg: #F7F6F2;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F0EFE9;
+  --text: #1A1A1A;
+  --text-secondary: #5C5C5C;
+  --text-muted: #8A8A8A;
+  --accent: #B8432F;
+  --accent-light: #E8D5D0;
+  --border: #D9D6CE;
+  --border-light: #E8E6DF;
+  --tag-ferry: #2B6C8A;
+  --tag-ferry-bg: #E0EEF4;
+  --tag-museum: #6B4C8A;
+  --tag-museum-bg: #EDE4F4;
+  --tag-drive: #4A7A4A;
+  --tag-drive-bg: #E0F0E0;
+  --tag-warn: #B8860B;
+  --tag-warn-bg: #FFF3D0;
+  --tag-book: #B8432F;
+  --tag-book-bg: #F9E8E4;
+  --day-marker: #B8432F;
+  --hotel-bg: #FAFAF7;
+  --hotel-border: #E2DFD5;
+  --timeline-line: #D9D6CE;
+  --timeline-dot: #B8432F;
+  --summary-bg: #F5F0EB;
+  --link: #2B6C8A;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161614; --bg-card: #1E1E1C; --bg-card-alt: #252523;
+    --text: #E8E6E0; --text-secondary: #A8A6A0; --text-muted: #6E6C66;
+    --accent: #D4654F; --accent-light: #3A2520;
+    --border: #333330; --border-light: #2A2A28;
+    --tag-ferry: #5AACCE; --tag-ferry-bg: #1A2E3A;
+    --tag-museum: #A080C0; --tag-museum-bg: #2A2038;
+    --tag-drive: #6AAA6A; --tag-drive-bg: #1A2E1A;
+    --tag-warn: #D4A840; --tag-warn-bg: #2E2810;
+    --tag-book: #D4654F; --tag-book-bg: #2E1A14;
+    --day-marker: #D4654F;
+    --hotel-bg: #1C1C1A; --hotel-border: #333330;
+    --timeline-line: #333330; --timeline-dot: #D4654F;
+    --summary-bg: #1E1C18; --link: #5AACCE;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161614; --bg-card: #1E1E1C; --bg-card-alt: #252523;
+  --text: #E8E6E0; --text-secondary: #A8A6A0; --text-muted: #6E6C66;
+  --accent: #D4654F; --accent-light: #3A2520;
+  --border: #333330; --border-light: #2A2A28;
+  --tag-ferry: #5AACCE; --tag-ferry-bg: #1A2E3A;
+  --tag-museum: #A080C0; --tag-museum-bg: #2A2038;
+  --tag-drive: #6AAA6A; --tag-drive-bg: #1A2E1A;
+  --tag-warn: #D4A840; --tag-warn-bg: #2E2810;
+  --tag-book: #D4654F; --tag-book-bg: #2E1A14;
+  --day-marker: #D4654F;
+  --hotel-bg: #1C1C1A; --hotel-border: #333330;
+  --timeline-line: #333330; --timeline-dot: #D4654F;
+  --summary-bg: #1E1C18; --link: #5AACCE;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.page-wrap { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.page-header {
+  text-align: center; padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--border); margin-bottom: 2.5rem;
+}
+.page-header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); margin-bottom: 0.3rem; }
+.page-header .route { font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.02em; line-height: 1.8; }
+.page-header .dates {
+  display: inline-block; margin-top: 0.6rem; font-size: 0.78rem;
+  color: var(--accent); font-weight: 600; letter-spacing: 0.03em;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 0.15rem 0.6rem;
+}
+.summary-block {
+  background: var(--summary-bg); border: 1px solid var(--border-light);
+  border-radius: 6px; padding: 1.2rem 1.4rem; margin-bottom: 2.5rem;
+}
+.summary-block h2 {
+  font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.7rem;
+}
+.summary-block ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.summary-block li { font-size: 0.85rem; color: var(--text-secondary); padding-left: 1.1rem; position: relative; }
+.summary-block li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+}
+.booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 2.5rem; }
+@media (max-width: 560px) { .booking-grid { grid-template-columns: 1fr; } }
+.booking-item {
+  background: var(--bg-card); border: 1px solid var(--border-light);
+  border-radius: 5px; padding: 0.7rem 0.9rem;
+  display: flex; flex-direction: column; gap: 0.15rem;
+}
+.booking-item .b-date { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; }
+.booking-item .b-name { font-size: 0.82rem; color: var(--text); font-weight: 600; }
+.booking-item .b-price { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+.booking-item .b-note { font-size: 0.72rem; color: var(--text-muted); }
+.day-card {
+  margin-bottom: 2.2rem; border: 1px solid var(--border-light);
+  border-radius: 6px; overflow: hidden; background: var(--bg-card);
+}
+.day-header {
+  display: flex; align-items: baseline; gap: 0.6rem;
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border-light);
+  background: var(--bg-card-alt);
+}
+.day-num {
+  font-size: 0.7rem; font-weight: 700; color: var(--bg-card);
+  background: var(--day-marker); border-radius: 3px;
+  padding: 0.1rem 0.45rem; letter-spacing: 0.05em; white-space: nowrap;
+}
+.day-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+.day-meta { font-size: 0.75rem; color: var(--text-muted); margin-left: auto; white-space: nowrap; }
+.day-body { padding: 1rem 1.2rem; }
+.tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  padding: 0.1rem 0.45rem; border-radius: 3px; letter-spacing: 0.02em; vertical-align: middle;
+}
+.tag-ferry { background: var(--tag-ferry-bg); color: var(--tag-ferry); }
+.tag-museum { background: var(--tag-museum-bg); color: var(--tag-museum); }
+.tag-drive { background: var(--tag-drive-bg); color: var(--tag-drive); }
+.tag-warn { background: var(--tag-warn-bg); color: var(--tag-warn); }
+.tag-book { background: var(--tag-book-bg); color: var(--tag-book); }
+.timeline { position: relative; padding-left: 1.4rem; }
+.timeline::before {
+  content: ""; position: absolute; left: 0.28rem; top: 0.5rem; bottom: 0.5rem;
+  width: 1px; background: var(--timeline-line);
+}
+.tl-item { position: relative; padding-bottom: 0.7rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ""; position: absolute; left: -1.16rem; top: 0.55em;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--timeline-dot); border: 2px solid var(--bg-card);
+}
+.tl-time { font-size: 0.78rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tl-text { font-size: 0.85rem; color: var(--text-secondary); }
+.hotel-line {
+  margin-top: 0.8rem; padding: 0.5rem 0.7rem;
+  background: var(--hotel-bg); border: 1px solid var(--hotel-border);
+  border-radius: 4px; font-size: 0.8rem; color: var(--text-secondary);
+}
+.hotel-line strong { color: var(--text); font-weight: 600; }
+.note-box {
+  margin-top: 0.7rem; padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--tag-warn); background: var(--tag-warn-bg);
+  border-radius: 0 4px 4px 0; font-size: 0.8rem; color: var(--text-secondary);
+}
+.action-box {
+  margin-top: 0.7rem; padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--tag-book); background: var(--tag-book-bg);
+  border-radius: 0 4px 4px 0; font-size: 0.8rem; color: var(--text-secondary);
+}
+.action-box a, .summary-block a { color: var(--link); text-decoration: none; border-bottom: 1px solid transparent; }
+.action-box a:hover, .summary-block a:hover { border-bottom-color: var(--link); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.section-divider {
+  text-align: center; padding: 1.5rem 0; color: var(--text-muted);
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+}
+.checklist {
+  background: var(--bg-card); border: 2px solid var(--accent);
+  border-radius: 6px; padding: 1.2rem 1.4rem; margin-bottom: 2.5rem;
+}
+.checklist h2 { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 0.8rem; letter-spacing: 0.02em; }
+.checklist-item {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem;
+  align-items: start; padding: 0.45rem 0; border-bottom: 1px solid var(--border-light); font-size: 0.82rem;
+}
+.checklist-item:last-child { border-bottom: none; }
+.cl-priority { font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.35rem; border-radius: 2px; white-space: nowrap; }
+.cl-p1 { background: var(--tag-book-bg); color: var(--tag-book); }
+.cl-p2 { background: var(--tag-warn-bg); color: var(--tag-warn); }
+.cl-desc { color: var(--text-secondary); }
+.cl-when { font-size: 0.72rem; color: var(--text-muted); text-align: right; white-space: nowrap; }
+.cost-table {
+  width: 100%; border-collapse: collapse; font-size: 0.82rem;
+  font-variant-numeric: tabular-nums; margin-top: 0.5rem;
+}
+.cost-table th {
+  text-align: left; font-weight: 600; color: var(--text-muted);
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border);
+}
+.cost-table td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); }
+.cost-table td:last-child { text-align: right; font-weight: 600; color: var(--text); }
+.cost-table tr:last-child td { border-bottom: none; }
+.cost-total { font-weight: 700; color: var(--accent) !important; }
+@media (max-width: 600px) {
+  .page-wrap { padding: 1rem 0.8rem 3rem; }
+  .page-header h1 { font-size: 1.3rem; }
+  .day-header { flex-wrap: wrap; gap: 0.3rem; }
+  .day-meta { margin-left: 0; width: 100%; font-size: 0.72rem; }
+}
+.overflow-x { overflow-x: auto; }
+</style>
+
+<div class="page-wrap">
+
+<header class="page-header">
+  <h1>关西 — 九州 — 濑户内自驾</h1>
+  <div class="route">关西机场 → 京都 → 向日葵号 → 鹿儿岛 → 高千穗 → 别府 → 福冈 → 尾道 → しまなみ海道 → 高松 → 濑户内诸岛 → 大阪USJ</div>
+  <div class="dates">2026.09.25 — 10.05 ｜ 11天10晚</div>
+</header>
+
+<div class="checklist">
+  <h2>优先预约清单</h2>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p1">紧急</span>
+    <span class="cl-desc"><strong>向日葵号车辆仓位</strong> — 大阪南港→志布志 9/26出发。官网或电话 0120-56-3268（平日9:00-20:00）。车辆含司机1人舱位，同行者另购船票。</span>
+    <span class="cl-when">现在可订</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p1">紧急</span>
+    <span class="cl-desc"><strong>地中美术馆门票</strong> — 10/2（周五）。2个月前第二个周五 10:00 开放预约。平日 ¥2,500/人。<a href="https://benesse-artsite.jp/general-information.html" target="_blank">benesse-artsite.jp</a></span>
+    <span class="cl-when">开售后即抢</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p1">紧急</span>
+    <span class="cl-desc"><strong>丰岛美术馆门票</strong> — 10/2（周五）。日时指定制，¥1,800/人。<a href="https://www.e-tix.jp/teshima/" target="_blank">e-tix.jp/teshima</a></span>
+    <span class="cl-when">开售后即抢</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p1">紧急</span>
+    <span class="cl-desc"><strong>高千穗峡划船</strong> — 9/28（周一）。2周前（9/14）早9:00开放预约，仅网上，信用卡支付。平日 ¥4,100/艇（3人）。<a href="https://eipro.jp/takachiho1/eventCalendars/index" target="_blank">eipro.jp/takachiho1</a></span>
+    <span class="cl-when">9月14日 09:00</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p2">重要</span>
+    <span class="cl-desc"><strong>小豆岛车辆渡轮</strong> — 10/3（周六）高松→土庄早班。车辆建议预约，电话 087-822-4383（8:00-19:30）。6:25/7:20两班不接受预约。</span>
+    <span class="cl-when">确认后尽早</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p2">重要</span>
+    <span class="cl-desc"><strong>确认还车门店营业时间</strong> — 大阪市区还车，计划18:30-19:30到达。多数门店19:00-20:00关门，务必与租车公司确认周六闭店时间。</span>
+    <span class="cl-when">出发前确认</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p2">重要</span>
+    <span class="cl-desc"><strong>天使之路潮汐时间</strong> — 10/3当天干潮时间决定能否走通。<a href="https://www.town.tonosho.kagawa.jp/material/files/group/15/AJ2026.pdf" target="_blank">下载2026潮见表PDF</a>，确认10/3午前干潮时刻。</span>
+    <span class="cl-when">现在可查</span>
+  </div>
+  <div class="checklist-item">
+    <span class="cl-priority cl-p2">重要</span>
+    <span class="cl-desc"><strong>租车公司确认车辆搭渡轮条款</strong> — 多数日本租车默认禁止上渡轮（小豆岛），需提前申请并可能加保险。</span>
+    <span class="cl-when">出发前确认</span>
+  </div>
+</div>
+
+<div class="section-divider">住宿概览（已预订）</div>
+
+<div class="booking-grid">
+  <div class="booking-item">
+    <span class="b-date">9/25 Day0 京都</span>
+    <span class="b-name">旅之棲京都酒店</span>
+    <span class="b-note">河原町通五条 · 双人房</span>
+    <span class="b-price">¥231.01（不含住宿税）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">9/26 Day1 船上</span>
+    <span class="b-name">向日葵号船舱</span>
+    <span class="b-note">大阪南港→志布志 · 待预约</span>
+    <span class="b-price">待确认</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">9/27 Day2 鹿儿岛</span>
+    <span class="b-name">天文馆東方快車酒店</span>
+    <span class="b-note">天文馆通 · 标准双人间（仅淋浴）</span>
+    <span class="b-price">¥199.86（含税/费）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">9/28 Day3 别府</span>
+    <span class="b-name">SEKIYA RESORT GALLERIA MIDOBARU</span>
+    <span class="b-note">堀田町 · 双床房（可三人）</span>
+    <span class="b-price">¥1,251.91（含税/费）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">9/29 Day4 福冈</span>
+    <span class="b-name">Residence Hotel Hakata Sumiyoshi</span>
+    <span class="b-note">住吉 · 双床房</span>
+    <span class="b-price">¥499.18（含税/费）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">9/30 Day5 尾道</span>
+    <span class="b-name">尾道绿山酒店</span>
+    <span class="b-note">东御所町 · 双人房城景 无烟</span>
+    <span class="b-price">¥482.73（不含住宿税）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">10/1 Day6 高松①</span>
+    <span class="b-name">东横INN 高松站前</span>
+    <span class="b-note">锦木町 · 经济双人房 禁烟</span>
+    <span class="b-price">¥498.33（含税/费）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">10/2 Day7 高松②</span>
+    <span class="b-name">东横INN 高松站前</span>
+    <span class="b-note">锦木町 · 经济双人房 <strong style="color:var(--tag-warn)">可吸烟</strong></span>
+    <span class="b-price">¥495.09（含税/费）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">10/3 Day8 大阪/USJ</span>
+    <span class="b-name">大阪利蓓尔酒店</span>
+    <span class="b-note">樱岛 · 标准双床 · USJ步行圈</span>
+    <span class="b-price">¥1,286.16（不含住宿税）</span>
+  </div>
+  <div class="booking-item">
+    <span class="b-date">10/4 Day9 关西机场</span>
+    <span class="b-name">关西机场奥德西斯套房酒店</span>
+    <span class="b-note">临空城 · 标准大床房</span>
+    <span class="b-price">¥389.69（不含住宿税）</span>
+  </div>
+</div>
+
+<div class="section-divider">每日行程</div>
+
+<!-- Day 0 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 0</span>
+    <span class="day-title">关西机场 → 京都</span>
+    <span class="day-meta">9/25 周五 ｜ ~100km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">21:00</span><span class="tl-text">机场取车、办理ETC、装车。确认导航语言和高速收费模式。</span></div>
+      <div class="tl-item"><span class="tl-time">22:00</span><span class="tl-text">出发，走阪和道方向京都。</span></div>
+      <div class="tl-item"><span class="tl-time">23:30</span><span class="tl-text">入住京都。酒店位于河原町五条，市中心位置好，确认是否含车位。</span></div>
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>旅之棲京都酒店 — Azuchicho 612, Kawaramachi-Dori Gojo Agaru</div>
+  </div>
+</div>
+
+<!-- Day 1 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 1</span>
+    <span class="day-title">贵船 → 三千院 → 向日葵号</span>
+    <span class="day-meta">9/26 周六 ｜ ~110km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">06:45</span><span class="tl-text">退房装车出发。</span></div>
+      <div class="tl-item"><span class="tl-time">07:30–09:00</span><span class="tl-text">贵船神社本宫、结社。<span class="tag tag-warn">停车有限</span> 沿路窄，停车场约10个位，07:30前必须到。</span></div>
+      <div class="tl-item"><span class="tl-time">09:00–09:40</span><span class="tl-text">驾车前往大原（约25分钟山路）。</span></div>
+      <div class="tl-item"><span class="tl-time">09:45–11:30</span><span class="tl-text">三千院。苔庭、往生极乐院。9月底以绿苔与溪谷为主，非红叶季。</span></div>
+      <div class="tl-item"><span class="tl-time">11:30–12:00</span><span class="tl-text">大原午餐补给，12:00前离开。</span></div>
+      <div class="tl-item"><span class="tl-time">14:00–14:30</span><span class="tl-text">抵达大阪南港コスモフェリーターミナル（第2航站楼）。</span></div>
+      <div class="tl-item"><span class="tl-time">15:30前</span><span class="tl-text"><span class="tag tag-ferry">渡轮</span> 办理车辆登船手续。出港前30分钟截止。</span></div>
+      <div class="tl-item"><span class="tl-time">17:55</span><span class="tl-text">向日葵号出发。航行约15小时。船上有大浴场、餐厅。</span></div>
+    </div>
+    <div class="action-box">
+      <strong>向日葵号：</strong>大阪南港 17:55 → 志布志 翌朝 08:55（周六出发可能09:45着）。车辆运费含司机1人舱位。WEB预订享5%折扣。<br>
+      预约：<a href="https://www.ferry-sunflower.co.jp/route/osaka-shibushi/time/" target="_blank">官网</a> ｜ 电话 0120-56-3268
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>向日葵号船舱</div>
+  </div>
+</div>
+
+<!-- Day 2 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 2</span>
+    <span class="day-title">志布志 → 雾岛神宫 → 鹿儿岛</span>
+    <span class="day-meta">9/27 周日 ｜ ~160km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">08:55</span><span class="tl-text">抵达志布志港。车辆下船约需30分钟，实际离港约 09:25。</span></div>
+      <div class="tl-item"><span class="tl-time">09:30</span><span class="tl-text"><span class="tag tag-drive">驾车</span> 前往雾岛神宫（约75分钟，经东九州道/隼人道路）。</span></div>
+      <div class="tl-item"><span class="tl-time">10:45–12:15</span><span class="tl-text">雾岛神宫参拝。朱红社殿+雾岛连山背景。</span></div>
+      <div class="tl-item"><span class="tl-time">12:30</span><span class="tl-text">午餐。嘉例川站附近或沿途。</span></div>
+      <div class="tl-item"><span class="tl-time">14:30–16:30</span><span class="tl-text">仙岩园。岛津家庭园，隔锦江湾眺望樱岛火山。17:30闭园。</span></div>
+      <div class="tl-item"><span class="tl-time">17:00</span><span class="tl-text">城山展望台。鹿儿岛市区+樱岛全景。</span></div>
+      <div class="tl-item"><span class="tl-time">晚上</span><span class="tl-text">天文馆通散步、黑猪肉涮锅或炸猪排。</span></div>
+    </div>
+    <div class="note-box">若船班晚点导致离港超过10:00，跳过雾岛神宫，直接走九州道前往鹿儿岛市。</div>
+    <div class="hotel-line"><strong>住宿：</strong>天文馆東方快車酒店 — 天文馆通步行圈内，¥199.86</div>
+  </div>
+</div>
+
+<!-- Day 3 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 3</span>
+    <span class="day-title">鹿儿岛 → 高千穗 → 别府</span>
+    <span class="day-meta">9/28 周一 ｜ ~322km ｜ 全天约11h</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">06:30</span><span class="tl-text"><span class="tag tag-drive">长距离</span> 鹿儿岛出发。走九州道→宮崎道→国道218。</span></div>
+      <div class="tl-item"><span class="tl-time">10:15</span><span class="tl-text">抵达高千穗。第1御塩井停车场 ¥1,000。</span></div>
+      <div class="tl-item"><span class="tl-time">10:30–12:30</span><span class="tl-text">高千穗峡步道、真名井瀑布。<span class="tag tag-book">需预约</span> 划船30分钟/艇。</span></div>
+      <div class="tl-item"><span class="tl-time">12:30–13:15</span><span class="tl-text">午餐。高千穗牛或流水素面。</span></div>
+      <div class="tl-item"><span class="tl-time">13:30–14:45</span><span class="tl-text">天岩户神社 → 天安河原。溪谷石堆祈愿场。</span></div>
+      <div class="tl-item"><span class="tl-time">15:00</span><span class="tl-text">出发前往别府（约2小时，国道57→大分道）。</span></div>
+      <div class="tl-item"><span class="tl-time">17:00–17:30</span><span class="tl-text">入住别府。</span></div>
+      <div class="tl-item"><span class="tl-time">晚上</span><span class="tl-text">泡温泉。MIDOBARU度假村自带温泉设施。地狱蒸工房或酒店内用餐。</span></div>
+    </div>
+    <div class="action-box">
+      <strong>高千穗划船预约：</strong>9/28为周一，非完全预约制日（9月仅土日祝完全预约制），可能有现场票，但强烈建议网上预约。<br>
+      预约窗口：<strong>9月14日（周日）09:00</strong> 开放。<a href="https://eipro.jp/takachiho1/eventCalendars/index" target="_blank">预约入口</a><br>
+      ¥4,100/艇（平日）· 30分钟 · 最多3人 · 仅信用卡 · 取消须2天前
+    </div>
+    <div class="note-box">全天驾驶强度大（5小时纯驾驶+6小时游览）。前夜充分休息。暴雨或水位异常时划船停航。</div>
+    <div class="hotel-line"><strong>住宿：</strong>SEKIYA RESORT GALLERIA MIDOBARU — 别府堀田温泉区，¥1,251.91</div>
+  </div>
+</div>
+
+<!-- Day 4 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 4</span>
+    <span class="day-title">别府地狱 → 太宰府 → 福冈</span>
+    <span class="day-meta">9/29 周二 ｜ ~155km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">08:00–10:30</span><span class="tl-text">地狱巡礼：海地狱 → 血池地狱 → 龙卷地狱。共通券 ¥2,200。</span></div>
+      <div class="tl-item"><span class="tl-time">11:00</span><span class="tl-text"><span class="tag tag-drive">驾车</span> 别府→太宰府（约2小时，经大分道/九州道）。</span></div>
+      <div class="tl-item"><span class="tl-time">13:00–15:00</span><span class="tl-text">太宰府天满宫 + 参道午餐。梅枝饼。隈研吾设计星巴克。</span></div>
+      <div class="tl-item"><span class="tl-time">16:00</span><span class="tl-text">入住福冈酒店。</span></div>
+      <div class="tl-item"><span class="tl-time">下午–晚</span><span class="tl-text">天神/博多运河城。晚餐：博多屋台、牛肠锅或豚骨拉面。</span></div>
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>Residence Hotel Hakata Sumiyoshi — 住吉，博多站南侧步行圈，¥499.18</div>
+  </div>
+</div>
+
+<!-- Day 5 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 5</span>
+    <span class="day-title">福冈半日 → 尾道</span>
+    <span class="day-meta">9/30 周三 ｜ ~362km ｜ 驾驶约5h</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">08:30</span><span class="tl-text">大濠公园、福冈城迹散步。</span></div>
+      <div class="tl-item"><span class="tl-time">10:30–11:30</span><span class="tl-text">天神/博多采购。</span></div>
+      <div class="tl-item"><span class="tl-time">11:30</span><span class="tl-text">午餐。</span></div>
+      <div class="tl-item"><span class="tl-time">12:30</span><span class="tl-text"><span class="tag tag-drive">长距离</span> 出发。九州道→中国道→山阳道，约5小时。每90分钟停SA休息。</span></div>
+      <div class="tl-item"><span class="tl-time">17:30–18:30</span><span class="tl-text">抵达尾道。傍晚海岸通散步。</span></div>
+      <div class="tl-item"><span class="tl-time">晚上</span><span class="tl-text">尾道拉面。不要开车进山坡老街。</span></div>
+    </div>
+    <div class="note-box">全天最长驾驶日。充分补给，中途停靠SA休息。尾道酒店附近停车，步行游览。</div>
+    <div class="hotel-line"><strong>住宿：</strong>尾道绿山酒店 — 东御所町，港口/站前区域，¥482.73</div>
+  </div>
+</div>
+
+<!-- Day 6 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 6</span>
+    <span class="day-title">尾道 → しまなみ海道 → 高松</span>
+    <span class="day-meta">10/1 周四 ｜ ~200km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">07:30–09:00</span><span class="tl-text">千光寺公园（缆车或步行上山） → 猫之细道 → 海岸老街。</span></div>
+      <div class="tl-item"><span class="tl-time">09:30</span><span class="tl-text"><span class="tag tag-drive">しまなみ</span> 进入しまなみ海道。从因島大橋起逐桥跳岛。</span></div>
+      <div class="tl-item"><span class="tl-time">10:15</span><span class="tl-text">生口岛：濑户田、柠檬谷。柠檬甜品、耕三寺。</span></div>
+      <div class="tl-item"><span class="tl-time">11:30</span><span class="tl-text">大三岛：多多罗しまなみ公园。岛上午餐。</span></div>
+      <div class="tl-item"><span class="tl-time">13:00</span><span class="tl-text">大岛：龟老山展望公园。しまなみ海道最佳观景点。</span></div>
+      <div class="tl-item"><span class="tl-time">14:15</span><span class="tl-text">来岛海峡SA。</span></div>
+      <div class="tl-item"><span class="tl-time">15:00</span><span class="tl-text">抵达今治。不进入松山市区。</span></div>
+      <div class="tl-item"><span class="tl-time">15:15</span><span class="tl-text">今治→高松（今治小松道→松山道→高松道，约2小时）。</span></div>
+      <div class="tl-item"><span class="tl-time">17:00–17:30</span><span class="tl-text">入住高松。</span></div>
+      <div class="tl-item"><span class="tl-time">晚上</span><span class="tl-text">高松港散步 → 商店街 → 骨付鸟晚餐。</span></div>
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>东横INN 高松站前 — 连住2晚（10/1 禁烟房），¥498.33</div>
+  </div>
+</div>
+
+<!-- Day 7 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 7</span>
+    <span class="day-title">栗林公园 → 丰岛 → 直岛</span>
+    <span class="day-meta">10/2 周五 ｜ 无驾车 · 全程客船</span>
+  </div>
+  <div class="day-body">
+    <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.8rem;">车辆停酒店/港口停车场。全天乘客运高速船（仅载人，无法带车）。</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">06:00–07:15</span><span class="tl-text">栗林公园。10月开园 06:00。清晨人少，南湖周回路线约60分钟。花园亭07:00起供应朝粥。</span></div>
+      <div class="tl-item"><span class="tl-time">07:30</span><span class="tl-text">返回高松港（JR高松站步行5分 → 县营第2浮栈桥④号乘船口）。</span></div>
+      <div class="tl-item"><span class="tl-time">~08:00</span><span class="tl-text"><span class="tag tag-ferry">高速船</span> 丰岛フェリー 高松→家浦港（约35分钟，¥1,450/人）。先着顺70人，不接受预约，提前30分钟排队。周五属「水・木・金」班次。</span></div>
+      <div class="tl-item"><span class="tl-time">09:00</span><span class="tl-text">抵达丰岛家浦港。租电动自行车前往唐柜地区（约15分钟）。</span></div>
+      <div class="tl-item"><span class="tl-time">10:00–11:30</span><span class="tl-text"><span class="tag tag-museum">需预约</span> 丰岛美术馆。10月 10:00-16:00（最终入馆15:30）。内藤礼《母型》。预留60-90分钟。</span></div>
+      <div class="tl-item"><span class="tl-time">11:30–12:00</span><span class="tl-text">心跳博物馆（Les Archives du Coeur）。可录下心跳。</span></div>
+      <div class="tl-item"><span class="tl-time">12:00–12:30</span><span class="tl-text">岛上午餐。岛キッチン或丰岛食堂。</span></div>
+      <div class="tl-item"><span class="tl-time">~12:30</span><span class="tl-text"><span class="tag tag-ferry">高速船</span> 丰岛（家浦）→ 直岛（本村），约20-25分钟。核对当日船班。</span></div>
+      <div class="tl-item"><span class="tl-time">13:15</span><span class="tl-text">抵达直岛本村港。町营巴士或租自行车前往美术馆区。</span></div>
+      <div class="tl-item"><span class="tl-time">13:45–15:30</span><span class="tl-text"><span class="tag tag-museum">需预约</span> 地中美术馆。10月 10:00-17:00（最终入馆16:00）。莫奈睡莲、詹姆斯·特瑞尔、沃尔特·德·玛利亚。预留90分钟。</span></div>
+      <div class="tl-item"><span class="tl-time">15:30–16:00</span><span class="tl-text">李禹焕美术馆（时间许可时）。</span></div>
+      <div class="tl-item"><span class="tl-time">16:00–16:30</span><span class="tl-text">黄南瓜（宮浦港附近海岸）。草间弥生标志性作品。</span></div>
+      <div class="tl-item"><span class="tl-time">17:00</span><span class="tl-text"><span class="tag tag-ferry">渡轮</span> 直岛（宮浦）→ 高松。四国汽船渡轮约50分钟（¥520）或高速船约30分钟（¥1,220）。</span></div>
+      <div class="tl-item"><span class="tl-time">~18:00</span><span class="tl-text">返回高松。晚餐自由。</span></div>
+    </div>
+    <div class="action-box">
+      <strong>关键预约：</strong><br>
+      ① 丰岛美术馆：<a href="https://www.e-tix.jp/teshima/" target="_blank">e-tix.jp/teshima</a> — ¥1,800/人，日时指定<br>
+      ② 地中美术馆：<a href="https://benesse-artsite.jp/general-information.html" target="_blank">benesse-artsite.jp</a> — ¥2,500/人，2个月前第二个周五10:00开售<br>
+      ③ 船班确认：<a href="https://t-ferry.com/schedule/" target="_blank">丰岛フェリー</a> ｜ <a href="https://shikokukisen.com/routes/" target="_blank">四国汽船</a><br>
+      <strong>注意：</strong>周五按「水・木・金」时刻运行，与周末班次不同。
+    </div>
+    <div class="note-box">
+      丰岛→直岛船班是全天关键瓶颈。若12:30无合适班次，备选：丰岛→高松→直岛（约1.5小时中转）。或改为先直岛后丰岛（但丰岛16:00闭馆更紧）。确认时刻表后再决定顺序。
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>东横INN 高松站前（10/2 可吸烟房 — 如介意可联系前台换房），¥495.09</div>
+  </div>
+</div>
+
+<!-- Day 8 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 8</span>
+    <span class="day-title">小豆岛 → 高松 → 大阪还车</span>
+    <span class="day-meta">10/3 周六 ｜ 岛上~70km + ~190km</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">06:25/07:20</span><span class="tl-text"><span class="tag tag-ferry">车辆渡轮</span> 高松→土庄（小豆岛フェリー，约60分钟）。早班不接受预约先到先上，后续班可电话预约。5m以下车 ¥6,330（含司机），同乘者 ¥700/人。现金。</span></div>
+      <div class="tl-item"><span class="tl-time">上午</span><span class="tl-text">天使之路（エンジェルロード）。<span class="tag tag-warn">查潮见表</span> 干潮前后约3小时砂道可通行。</span></div>
+      <div class="tl-item"><span class="tl-time">上午</span><span class="tl-text">橄榄公园。希腊风车、橄榄纪念馆。</span></div>
+      <div class="tl-item"><span class="tl-time">中午前</span><span class="tl-text">寒霞溪缆车。岛中央山谷，10月初可能尚未变色但缆车观景值得。</span></div>
+      <div class="tl-item"><span class="tl-time">~12:30</span><span class="tl-text"><span class="tag tag-ferry">车辆渡轮</span> 土庄→高松返程（约60分钟）。</span></div>
+      <div class="tl-item"><span class="tl-time">14:00</span><span class="tl-text">回到高松。</span></div>
+      <div class="tl-item"><span class="tl-time">15:00</span><span class="tl-text"><span class="tag tag-drive">驾车</span> 高松→大阪（高松道→淡路岛→阪神高速，约2.5-3小时）。</span></div>
+      <div class="tl-item"><span class="tl-time">18:00–19:00</span><span class="tl-text">大阪市区还车。确认门店周六营业时间。</span></div>
+      <div class="tl-item"><span class="tl-time">晚上</span><span class="tl-text">入住USJ附近酒店。利蓓尔酒店位于樱岛（JRゆめ咲線），步行可达USJ。</span></div>
+    </div>
+    <div class="action-box">
+      <strong>小豆岛渡轮：</strong>车辆预约 087-822-4383（8:00-19:30）。<a href="https://www.shikokuferry.com/route2" target="_blank">时刻表</a><br>
+      <strong>潮见表：</strong><a href="https://www.town.tonosho.kagawa.jp/material/files/group/15/AJ2026.pdf" target="_blank">2026年PDF</a>（土庄町公式）<br>
+      <strong>ETC：</strong>高松→大阪经明石海峡大桥，高速费约 ¥5,000-6,000。
+    </div>
+    <div class="note-box">
+      <strong>租车渡轮条款：</strong>多数日本租车默认禁止车辆上渡轮。违规出事保险不赔。务必提前申请渡轮许可（フェリー利用申請），可能需加购NOC保险。已删除酱油之乡以确保还车时间。
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>大阪利蓓尔酒店 — 樱岛1-1-35，USJ步行圈，¥1,286.16</div>
+  </div>
+</div>
+
+<!-- Day 9 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 9</span>
+    <span class="day-title">全天 USJ</span>
+    <span class="day-meta">10/4 周日 ｜ 无驾车</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">07:30前</span><span class="tl-text">抵达园区入口。周日旺季，建议购买Express Pass。酒店步行即到。</span></div>
+      <div class="tl-item"><span class="tl-time">全天</span><span class="tl-text">哈利波特、超级任天堂世界等热门区域。</span></div>
+      <div class="tl-item"><span class="tl-time">~17:00</span><span class="tl-text">离园。JRゆめ咲線 → 西九条换乘 → 关西空港方向。或南海电车到临空城。</span></div>
+      <div class="tl-item"><span class="tl-time">19:00–20:00</span><span class="tl-text">入住关西机场/临空城酒店。临空城有Premium Outlets可逛。</span></div>
+    </div>
+    <div class="hotel-line"><strong>住宿：</strong>关西机场奥德西斯套房酒店 — 临空城，¥389.69</div>
+  </div>
+</div>
+
+<!-- Day 10 -->
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-num">DAY 10</span>
+    <span class="day-title">关西机场返程</span>
+    <span class="day-meta">10/5 周一</span>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">06:30</span><span class="tl-text">抵达航站楼。</span></div>
+      <div class="tl-item"><span class="tl-time">07:00</span><span class="tl-text">值机、退税、安检。国际航班建议提前2.5小时。</span></div>
+      <div class="tl-item"><span class="tl-time">09:00</span><span class="tl-text">国际航班返程。</span></div>
+    </div>
+    <div class="note-box">退税需在出境前办理。电子产品/消耗品退税柜台可能排队，预留充足时间。</div>
+  </div>
+</div>
+
+<div class="section-divider">费用参考</div>
+
+<div class="summary-block">
+  <h2>已确认住宿费用</h2>
+  <div class="overflow-x">
+    <table class="cost-table">
+      <thead><tr><th>日期</th><th>酒店</th><th>费用 (CNY)</th></tr></thead>
+      <tbody>
+        <tr><td>9/25</td><td>旅之棲京都</td><td>231.01</td></tr>
+        <tr><td>9/27</td><td>天文馆東方快車</td><td>199.86</td></tr>
+        <tr><td>9/28</td><td>MIDOBARU</td><td>1,251.91</td></tr>
+        <tr><td>9/29</td><td>Residence Hakata</td><td>499.18</td></tr>
+        <tr><td>9/30</td><td>尾道绿山</td><td>482.73</td></tr>
+        <tr><td>10/1</td><td>东横INN 高松①</td><td>498.33</td></tr>
+        <tr><td>10/2</td><td>东横INN 高松②</td><td>495.09</td></tr>
+        <tr><td>10/3</td><td>利蓓尔酒店</td><td>1,286.16</td></tr>
+        <tr><td>10/4</td><td>奥德西斯套房</td><td>389.69</td></tr>
+        <tr><td colspan="2" class="cost-total">住宿合计（不含向日葵号）</td><td class="cost-total">5,333.96</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="summary-block">
+  <h2>主要交通/门票费用估算（日元）</h2>
+  <div class="overflow-x">
+    <table class="cost-table">
+      <thead><tr><th>项目</th><th>说明</th><th>估算 (JPY)</th></tr></thead>
+      <tbody>
+        <tr><td>向日葵号</td><td>车辆+2人舱位（季节变动）</td><td>~30,000–45,000</td></tr>
+        <tr><td>高千穗划船</td><td>1艇/平日</td><td>4,100</td></tr>
+        <tr><td>地中美术馆</td><td>2人</td><td>5,000</td></tr>
+        <tr><td>丰岛美术馆</td><td>2人</td><td>3,600</td></tr>
+        <tr><td>小豆岛渡轮</td><td>往返(5m以下车+1人)×2</td><td>~14,060</td></tr>
+        <tr><td>丰岛/直岛高速船</td><td>2人×3段</td><td>~8,000</td></tr>
+        <tr><td>高速公路ETC</td><td>全程估算（含淡路岛）</td><td>~35,000–45,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section-divider">实用链接</div>
+
+<div class="summary-block">
+  <h2>关键网站</h2>
+  <ul>
+    <li><a href="https://www.ferry-sunflower.co.jp/route/osaka-shibushi/time/" target="_blank">向日葵号时刻表/预约</a> — 商船三井さんふらわあ</li>
+    <li><a href="https://eipro.jp/takachiho1/eventCalendars/index" target="_blank">高千穗峡划船预约</a> — 高千穗町观光协会</li>
+    <li><a href="https://benesse-artsite.jp/general-information.html" target="_blank">地中/丰岛美术馆预约</a> — ベネッセアートサイト直島</li>
+    <li><a href="https://www.e-tix.jp/teshima/" target="_blank">丰岛美术馆门票直购</a> — e-tix</li>
+    <li><a href="https://t-ferry.com/schedule/" target="_blank">丰岛フェリー时刻表</a> — 高松⇔直岛⇔丰岛</li>
+    <li><a href="https://shikokukisen.com/routes/" target="_blank">四国汽船时刻表</a> — 高松⇔直岛（宮浦）</li>
+    <li><a href="https://www.shikokuferry.com/route2" target="_blank">小豆岛フェリー</a> — 高松⇔土庄 车辆渡轮</li>
+    <li><a href="https://www.town.tonosho.kagawa.jp/material/files/group/15/AJ2026.pdf" target="_blank">天使之路2026潮见表</a> — 土庄町</li>
+    <li><a href="https://benesse-artsite.jp/calendar/" target="_blank">直岛/丰岛开馆日历</a> — 休馆日确认</li>
+  </ul>
+</div>
+
+</div>
